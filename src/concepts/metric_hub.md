@@ -50,6 +50,8 @@ CI checks will validate that the structure of the definitions as well as the SQL
 Definitions are part of config files that are written in [TOML](https://toml.io/en/).
 These definitions files are platform-specific and located in the [`definitions/` directory of the metric-hub repository](https://github.com/mozilla/metric-hub/tree/main/definitions). Definitions files are named after the platform they target, for example definitions related to Firefox Desktop are in the `firefox_desktop.toml` file.
 
+Metrics that use the aggregation form (see below) live in the `nimbus/` directory instead: `nimbus/definitions/<app>.toml`, `nimbus/defaults/<app>.toml` (guardrail metrics) and `nimbus/outcomes/<app>/<outcome>.toml`. Highwind prefers the `nimbus/` copy of a metric, while Jetstream reads `definitions/` only.
+
 Generally, configuration files have four main sections: `[data_sources]`, `[metrics]`, `[segments]`, and `[dimensions]`. All of these sections are optional.
 
 Lines starting with a `#` are comments and have no effect.
