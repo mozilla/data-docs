@@ -106,7 +106,7 @@ C --> |No| D[Create directory]
 C --> |Yes| E[Write times.json]
 D --> E
 E --> F[Show Browser]
-F --> G[ProfileAge.jsm is called]
+F --> G[ProfileAge.sys.mjs is called]
 G --> J[Read time from times.json]
 J --> S[Return creation date]
 ```
@@ -116,7 +116,7 @@ J --> S[Return creation date]
 ### Unmanaged: Empty profile directory
 
 When `--profile path/to/directory` is passed on the command line, the directory is created if it does not exist, but no `times.json` is written[^2].
-On the first access of the profile creation date (through `ProfileAge.jsm`) the module will detect that the `times.json` is missing.
+On the first access of the profile creation date (through `ProfileAge.sys.mjs`) the module will detect that the `times.json` is missing.
 It will then iterate through all files in the current profile's directory, reading file creation or modification timestamps.
 The oldest of these timestamps is then assumed to be the profile creation date and written to `times.json`.
 Subsequent runs of Firefox will then use this date.
@@ -127,7 +127,7 @@ A[Start Firefox --profile path/to/dir] -->H{path/to/dir exist?}
 H --> |No| K[Create directory]
 K --> F[Show Browser]
 H --> |Yes| F
-F --> O[ProfileAge.jsm is called]
+F --> O[ProfileAge.sys.mjs is called]
 O --> R{times.json exists?}
 R -->|Yes| Q[Read time from times.json]
 R -->|No| L[Scan profile dir for oldest file, write to times.json]
