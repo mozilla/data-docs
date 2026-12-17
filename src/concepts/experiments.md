@@ -11,6 +11,8 @@ The current reference for Nimbus events and telemetry is at <https://experimente
 
 Nimbus experiments are [represented in telemetry](../datasets/experiment_telemetry.md) the same way Normandy experiments are.
 
+Note that `nimbus_events.enrollment_status` has moved to a dedicated `nimbus-targeting-context` ping.
+
 ## Normandy
 
 Normandy was an experimentation platform for Firefox desktop. Normandy and SHIELD are no longer in use.
