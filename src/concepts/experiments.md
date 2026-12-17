@@ -22,6 +22,8 @@ Normandy was an experimentation platform for Firefox desktop. Normandy and SHIEL
 
 Normandy experiments are [represented in telemetry](../datasets/experiment_telemetry.md) the same way Nimbus experiments are.
 
+The [Normandy repository](https://github.com/mozilla/normandy) was archived on 2025-01-29 and is no longer maintained.
+
 ## Heartbeat
 
 [Heartbeat](../datasets/heartbeat.md) is a survey mechanism controlled with Normandy.
