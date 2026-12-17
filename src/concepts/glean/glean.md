@@ -97,6 +97,6 @@ This includes previously manual and error-prone steps such as updating the ping 
 
 # References
 
-- The [Glean SDK](https://github.com/mozilla/glean/) implementation.
+- The [Glean SDK](https://github.com/mozilla/glean/) implementation (building it requires Rust 1.95.0 or newer).
 - [Reporting issues & bugs for the Glean SDK](https://bugzilla.mozilla.org/enter_bug.cgi?product=Data%20Platform%20and%20Tools&component=Glean%3A%20SDK).
 - Datasets documentation (TBD)
