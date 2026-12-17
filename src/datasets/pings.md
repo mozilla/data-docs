@@ -180,7 +180,7 @@ To augment our data collection, see [Collecting New Data][addprobe] and the
 [jschemas]: https://github.com/mozilla-services/mozilla-pipeline-schemas/tree/master/schemas/telemetry
 [main_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/main-ping.html
 [first_shutdown_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/first-shutdown-ping.html
-[event_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/event-ping.html
+[event_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/event-ping.html
 [update_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/collection/update-ping.html
 [new_profile_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/new-profile-ping.html
 [crash_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/obsolete/crash-ping.html
