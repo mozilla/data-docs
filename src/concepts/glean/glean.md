@@ -76,6 +76,7 @@ This includes previously manual and error-prone steps such as updating the ping 
 # How to use Glean
 
 - [Integrate the Glean SDK](https://mozilla.github.io/glean/book/user/adding-glean-to-your-project/index.html) into your product.
+- For server-side collection, which does not use the SDK, `glean_parser` can generate event-logging code for Go, JavaScript/TypeScript, Python and Ruby. See the [server-side guide](https://github.com/mozilla/glean/blob/main/docs/user/user/adding-glean-to-your-project/server.md). Generated code logs JSON lines to stdout by default; the Go output can also build Pub/Sub messages.
 - [Use Looker](https://mozilla.cloud.looker.com/) to build Explores and Dashboards using your product's datasets.
 - If Looker does not provide the necessary Explores you can resort to [using Redash](https://sql.telemetry.mozilla.org/) to write SQL queries & build dashboards using your products datasets, e.g.:
   - `org_mozilla_fenix.baseline`
