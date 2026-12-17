@@ -163,6 +163,8 @@ Existing metrics cannot be removed after they have been added to Metric Hub. Oth
 deleted metric resulting in their computations to break. Instead, to indicate that a metric should no longer be used `deprecated` should
 be set to `true`.
 
+Instead of `select_expression`, a metric can declare an `aggregation` (for example `sum`, `sum_where`, `count`, `count_where`, `any` or `recency_within`) together with related fields such as `column`, `where`, `within_days` and `threshold`. A metric may not declare both. The config parser generates the SQL from these fields. Currently these metrics are defined under `nimbus/` only (see above).
+
 #### Statistics
 
 Statistics reduce a set of metric values to a summary describing the population.
