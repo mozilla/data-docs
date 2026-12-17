@@ -81,6 +81,7 @@ This includes previously manual and error-prone steps such as updating the ping 
   - `org_mozilla_fenix.baseline`
   - `org_mozilla_fenix.events`
   - `org_mozilla_fenix.metrics`
+  - The [Glean Dictionary](https://dictionary.telemetry.mozilla.org/) is the recommended way to find the BigQuery table and column for a given metric.
   - There is [more documentation about accessing Glean data](../../cookbooks/accessing_glean_data.md).
 
 - For experimentation, you can use [Nimbus SDK](https://github.com/mozilla/application-services/blob/main/components/nimbus/README.md), which integrates with Glean.
