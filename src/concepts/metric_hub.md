@@ -86,6 +86,8 @@ from_expression = """
 submission_date_column = "submission_date"
 ```
 
+`from_expression` supports `{dataset}` templating (using the data source's `default_dataset`). In Jetstream only, it also supports Jinja placeholders of the form `{{experiment.<attr>}}`, for example `normandy_slug`, `start_date_str`, `end_date_str` and `last_enrollment_date_str`.
+
 Data sources can be joined with other data sources:
 
 ```toml
