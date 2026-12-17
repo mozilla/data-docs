@@ -58,6 +58,8 @@ Generally, configuration files have four main sections: `[data_sources]`, `[metr
 
 Lines starting with a `#` are comments and have no effect.
 
+The `featmon/` directory holds per-app configs for Nimbus feature monitoring, similar to `opmon/`.
+
 ### `[data_sources]` Section
 
 Data sources specify the tables data should be queried from.
