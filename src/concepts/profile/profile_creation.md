@@ -135,6 +135,7 @@ On the first access of the profile creation date (through `ProfileAge.sys.mjs`) 
 It will then iterate through all files in the current profile's directory, reading file creation or modification timestamps.
 The oldest of these timestamps is then assumed to be the profile creation date and written to `times.json`.
 Subsequent runs of Firefox will then use this date.
+When `times.json` is missing or unreadable, a `firstUse` timestamp is also written.
 
 ```mermaid
 graph TD
