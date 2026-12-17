@@ -80,6 +80,7 @@ This includes previously manual and error-prone steps such as updating the ping 
 - If Looker does not provide the necessary Explores you can resort to [using Redash](https://sql.telemetry.mozilla.org/) to write SQL queries & build dashboards using your products datasets, e.g.:
   - `org_mozilla_fenix.baseline`
   - `org_mozilla_fenix.events`
+  - `org_mozilla_fenix.events_stream` (one row per event; recommended over unnesting the `events` column)
   - `org_mozilla_fenix.metrics`
   - The [Glean Dictionary](https://dictionary.telemetry.mozilla.org/) is the recommended way to find the BigQuery table and column for a given metric.
   - There is [more documentation about accessing Glean data](../../cookbooks/accessing_glean_data.md).
