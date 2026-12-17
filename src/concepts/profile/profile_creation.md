@@ -25,6 +25,7 @@ The different cases are described in more detail in the following sections.
 
 There are multiple ways a Firefox profile can be created.
 Some of these behave slightly differently.
+A `new-profile` ping has been sent for new profiles since Firefox 55 (see [real world usage](https://docs.telemetry.mozilla.org/concepts/profile/realworldusage)).
 
 Profiles can be created and managed by the Firefox Profile Manager:
 
