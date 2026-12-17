@@ -152,3 +152,8 @@ Q --> S[Return creation date]
 ```
 
 [^2]: Relevant part in the code: [`nsAppRunner::SelectProfile`](https://searchfox.org/mozilla-central/rev/292d295d6b084b43b70de26a42e68513bb7b36a3/toolkit/xre/nsAppRunner.cpp#2357-2363) creating the directory.
+
+## Downstream uses of profile creation date
+
+The profile creation date is used in, for example, the `telemetry.uninstalls_relative_to_profile_creation` view, `main_events_v1`, the LTV tables and a few Jetstream experiment configs in metric-hub.
+There is no canonical metric-hub definition of "profile creation".
