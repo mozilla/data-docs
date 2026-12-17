@@ -361,7 +361,7 @@ graph LR
  Schemas -.->|validation| dwl
 ```
 
-[fx_telemetry_docs]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/main-ping.html
+[fx_telemetry_docs]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/main-ping.html
 [gzipserver]: https://github.com/mozilla/gzipServer
 [hindsight]: https://github.com/mozilla-services/hindsight
 [telemetry-streaming]: https://github.com/mozilla/telemetry-streaming
@@ -379,7 +379,7 @@ graph LR
 [firefox hardware report]: https://data.firefox.com/dashboard/hardware
 [datadog]: http://datadoghq.com/
 [cerberus]: https://github.com/mozilla/cerberus
-[histogram measures]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/obsolete/collection/histograms.html
+[histogram measures]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/collection/histograms.html
 [airflow]: https://github.com/mozilla/telemetry-airflow
 [redash]: https://redash.io
 [stmo]: ../../tools/stmo.md

@@ -1,5 +1,5 @@
 The `first_shutdown_summary` table is a summary of the [`first-shutdown`
-ping](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/first-shutdown-ping.html).
+ping](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/first-shutdown-ping.html).
 
 #### Contents
 

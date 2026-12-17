@@ -132,7 +132,7 @@ starting a new project using anything in this section.
 
 [docs_gh]: https://github.com/mozilla/data-docs
 [docs]: https://docs.telemetry.mozilla.org
-[fxsrcdocs]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/
+[fxsrcdocs]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/
 [rtmo_gh]: https://github.com/mozilla/mozilla-reports
 
 ### Non-public

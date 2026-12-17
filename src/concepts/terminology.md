@@ -105,7 +105,7 @@ ending on the specified day.
 ## Ping
 
 A ping represents a message that is sent from the Firefox browser to Mozilla’s Telemetry servers. It typically includes information about the browser’s state, user actions, etc.
-For more information, see [Common ping format](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/common-ping.html).
+For more information, see [Common ping format](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/common-ping.html).
 
 ## Ping Table
 
@@ -154,7 +154,7 @@ The period of time that it takes between Firefox being started until it is shut 
 
 ## Subsession
 
-In Firefox, [Sessions](#session) are split into subsessions after every 24-hour time period has passed or the environment has changed. See [here for more details](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/concepts/sessions.html?highlight=subsession).
+In Firefox, [Sessions](#session) are split into subsessions after every 24-hour time period has passed or the environment has changed. See [here for more details](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/concepts/sessions.html?highlight=subsession).
 
 ## STMO (sql.telemetry.mozilla.org)
 

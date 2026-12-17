@@ -168,10 +168,10 @@ Beta, Nightly or Developer Edition (the latter is similar to Beta).
 
 If you want to encourage users to collect good information for Mozilla, ask them to install a Beta release.
 
-[environment]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/environment.html
-[histograms]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/obsolete/collection/histograms.html
-[scalars]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/obsolete/collection/scalars.html
-[events]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/obsolete/collection/events.html
+[environment]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/environment.html
+[histograms]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/collection/histograms.html
+[scalars]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/collection/scalars.html
+[events]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/collection/events.html
 
 ## Trusting Dates
 
@@ -204,7 +204,7 @@ Examples of server times that you can trust:
 _Note_ `submission_date` does not appear in the [ping documentation]
 because it is added in post-processing.
 
-[ping documentation]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/common-ping.html
+[ping documentation]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/common-ping.html
 
 ## Date Formats
 
