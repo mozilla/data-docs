@@ -60,6 +60,13 @@ A profile created like this will not be picked up by the Profile Manager.
 Its data will persist after Firefox is closed, but the Profile Manager will not know about it.
 The profile will not turn up in `about:profiles`.
 
+### Selectable profiles and profile groups
+
+Firefox also supports selectable profiles.
+Each profile has a `storeID` (stored in the `toolkit.profiles.storeID` pref and in `profiles.ini`), which is shared by all profiles in the same profile group.
+Each profile group has its own SQLite database at `Profile Groups/<storeID>.sqlite`.
+See the [Firefox source docs on profiles](https://firefox-source-docs.mozilla.org/toolkit/profile/).
+
 ### Profile Reset
 
 A user can reset the profile (see [Refresh Firefox - reset addons and settings](https://support.mozilla.org/en-US/kb/refresh-firefox-reset-add-ons-and-settings)).
