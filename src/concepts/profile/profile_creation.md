@@ -94,6 +94,9 @@ The local `clientID` is reset to a fixed value.
 When a user opts into sending Telemetry data, a new `clientID` is generated and used in subsequent pings.
 The profile itself and the profile creation date are unaffected by this.
 
+A profile group ID is submitted alongside the client ID (`profileGroupId` in Telemetry, e.g. in the [event ping](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/event-ping.html)).
+It is available as the `profile_group_id` column in the generated `firefox_desktop` Glean tables.
+
 ## Profile Creation Date
 
 The _profile creation date_ is the assumed date of initial profile creation.
