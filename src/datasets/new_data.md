@@ -16,7 +16,7 @@ for the mechanics of instrumenting new data collection with Glean.
 
 Legacy Telemetry APIs are deprecated for new instrumentation; for background on the
 legacy mechanism, see
-[Adding a new Telemetry probe](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/start/adding-a-new-probe.html) (deprecated).
+[Adding a new Telemetry probe](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/start/adding-a-new-probe.html) (deprecated).
 
 For non-Telemetry data collection, we have a mechanism for streamlining
 ingestion of structured (JSON) data that utilizes the same underlying

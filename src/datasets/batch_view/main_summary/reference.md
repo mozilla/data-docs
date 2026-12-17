@@ -72,7 +72,7 @@ The DAG is defined in
 As of 2019-11-28, the current version of the `main_summary` dataset is `v4`.
 
 For more detail on where these fields come from in the
-[raw data](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/main-ping.html),
+[raw data](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/main-ping.html),
 please look [in the `main_summary` ETL code][main_summary_code].
 
 Most of the fields are simple scalar values, with a few notable exceptions:
@@ -143,4 +143,4 @@ Refer to this repository for information on how to run or augment the dataset.
 
 [main_summary_code]: https://github.com/mozilla/bigquery-etl/tree/ad84a15d580333b41d36cfe8331e51238f3bafa1/sql/moz-fx-data-shared-prod/telemetry_derived/main_summary_v4
 [user_pref_code]: https://github.com/mozilla/bigquery-etl/blob/ad84a15d580333b41d36cfe8331e51238f3bafa1/sql/moz-fx-data-shared-prod/telemetry_derived/main_summary_v4/part1.sql#L476-L501
-[ping environment]: http://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/environment.html
+[ping environment]: http://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/environment.html

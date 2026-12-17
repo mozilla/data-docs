@@ -176,24 +176,24 @@ You can find [the complete ping documentation][sourcedocs] in the Firefox source
 To augment our data collection, see [Collecting New Data][addprobe] and the
 [Data Collection Policy][datacollection].
 
-[sourcedocs]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/index.html
+[sourcedocs]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/index.html
 [jschemas]: https://github.com/mozilla-services/mozilla-pipeline-schemas/tree/master/schemas/telemetry
-[main_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/main-ping.html
-[first_shutdown_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/first-shutdown-ping.html
-[event_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/event-ping.html
+[main_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/main-ping.html
+[first_shutdown_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/first-shutdown-ping.html
+[event_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/event-ping.html
 [update_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/collection/update-ping.html
-[new_profile_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/new-profile-ping.html
-[crash_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/obsolete/crash-ping.html
+[new_profile_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/new-profile-ping.html
+[crash_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/crash-ping.html
 [deletion_request_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/deletion-request-ping.html
 [optout_ping]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/optout-ping.html
 [crash_annotations]: https://searchfox.org/mozilla-central/source/toolkit/crashreporter/CrashAnnotations.yaml
-[common_ping_data]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/common-ping.html
+[common_ping_data]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/common-ping.html
 [main_reasons]: https://sql.telemetry.mozilla.org/queries/3434
-[stack_traces]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/obsolete/crash-ping.html#stack-traces
-[preferences]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/internals/preferences.html
+[stack_traces]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/crash-ping.html#stack-traces
+[preferences]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/internals/preferences.html
 [stmo]: https://sql.telemetry.mozilla.org/
 [dataset]: https://mozilla.github.io/python_moztelemetry/api.html#module-moztelemetry.dataset
 [addprobe]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/start/adding-a-new-probe.html
 [datacollection]: https://wiki.mozilla.org/Firefox/Data_Collection
-[pingsender]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/internals/pingsender.html
+[pingsender]: https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/internals/pingsender.html
 [coverage_ping]: https://github.com/mozilla-firefox/firefox/blob/4c877370d5cb831951ab634bacaa065598ec8d70/toolkit/components/telemetry/docs/data/coverage-ping.md

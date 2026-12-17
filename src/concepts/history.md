@@ -107,7 +107,7 @@ A **subsession** ends
 whichever comes first.
 
 The [telemetry
-environment](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/data/environment.html)
+environment](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/environment.html)
 describes the hardware and operating system of the client computer. It
 can change during a Firefox session when e.g. hardware is plugged into a
 laptop.
@@ -131,7 +131,7 @@ Telemetry pings can contain several different types of measurements:
   events are preserved, which clarifies sequences of user actions
 
 Data types are discussed in more depth in the [telemetry data
-collection](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/obsolete/collection/index.html)
+collection](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/obsolete/collection/index.html)
 documentation.
 
 ## Firefox Desktop Telemetry: The Next Generation
