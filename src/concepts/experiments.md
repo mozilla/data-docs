@@ -8,6 +8,7 @@ You can learn more about Nimbus at <https://experimenter.info>.
 The current reference for Nimbus events and telemetry is at <https://experimenter.info/data-analysis/telemetry>.
 
 [Jetstream](../datasets/jetstream.md) analyzes Nimbus experiments. Results appear in [Experimenter](https://experimenter.services.mozilla.com).
+Custom analysis configs and outcomes live in [`jetstream/` in metric-hub](https://github.com/mozilla/metric-hub/tree/main/jetstream); CI validates them, and merging a PR triggers a re-run of the analysis.
 
 Nimbus experiments are [represented in telemetry](../datasets/experiment_telemetry.md) the same way Normandy experiments are.
 
