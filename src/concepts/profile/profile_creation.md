@@ -105,6 +105,9 @@ The _profile creation date_ is the assumed date of initial profile creation.
 However it proved to be not reliable for all cases.
 There are multiple ways this date is determined.
 
+`times.json` also records how a profile came to be in a `source` field (`reset`, `copy` or `backup`).
+Profiles restored from a backup additionally get a `recoveredFromBackup` timestamp.
+
 ### Managed: During Profile Creation
 
 When a profile is created explicitly the profile directory is created and a `times.json` containing a timestamp of the current time is stored inside that profile directory[^1].
