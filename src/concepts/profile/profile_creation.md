@@ -6,6 +6,7 @@
 
 All of the changes a user makes in Firefox, like the home page, what toolbars you use, installed addons, saved passwords and your bookmarks, are all stored in a special folder, called a profile.
 Telemetry stores archived and pending pings in the profile directory as well as metadata like the client ID.
+Legacy Telemetry and Glean each have their own `client_id`. Most analyses should use the Glean `client_info.client_id`; the Legacy value is available in Glean as `legacy.telemetry.client_id`.
 
 Every run of Firefox needs a profile. However a single installation can use multiple profiles for different runs.
 The profile folder is stored in a separate place from the Firefox program so that, if something ever goes wrong with Firefox, the profile information will still be there.
