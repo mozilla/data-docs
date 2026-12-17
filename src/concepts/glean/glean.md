@@ -27,6 +27,7 @@ Derived and cleaned data can also be automatically created at this stage.
 The **Analysis Tools** are used to query and visualize the data.
 This includes [Redash], [Looker], [GLAM] and the [Debug Ping View][gdv].
 Because Glean knows more about the individual data, such as its type and the ranges of acceptable values, it can in many cases provide the most appropriate visualization automatically.
+The Telemetry Measurement Dashboard (TMO) is retired; its data system was turned off on 2024-12-05.
 
 [Redash]: https://sql.telemetry.mozilla.org/
 [Looker]: https://mozilla.cloud.looker.com/
