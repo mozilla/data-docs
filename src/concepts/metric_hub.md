@@ -52,6 +52,8 @@ These definitions files are platform-specific and located in the [`definitions/`
 
 Metrics that use the aggregation form (see below) live in the `nimbus/` directory instead: `nimbus/definitions/<app>.toml`, `nimbus/defaults/<app>.toml` (guardrail metrics) and `nimbus/outcomes/<app>/<outcome>.toml`. Highwind prefers the `nimbus/` copy of a metric, while Jetstream reads `definitions/` only.
 
+Tool-specific configs (`jetstream/`, `opmon/` and `looker/`) take precedence over `definitions/` when used in that tooling. In all other contexts `definitions/` is the source of truth.
+
 Generally, configuration files have four main sections: `[data_sources]`, `[metrics]`, `[segments]`, and `[dimensions]`. All of these sections are optional.
 
 Lines starting with a `#` are comments and have no effect.
