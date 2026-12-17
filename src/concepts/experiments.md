@@ -12,7 +12,7 @@ Nimbus experiments are [represented in telemetry](../datasets/experiment_telemet
 
 ## Normandy
 
-Normandy is an experimentation platform for Firefox desktop.
+Normandy was an experimentation platform for Firefox desktop. Normandy and SHIELD are no longer in use.
 
 [Jetstream](../datasets/jetstream.md) also analyzes Normandy experiments, although the results do not appear in the experiment console.
 
