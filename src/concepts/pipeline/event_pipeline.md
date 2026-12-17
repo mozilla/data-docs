@@ -123,7 +123,7 @@ On the pipeline side, the event data is made available in different datasets:
 
 - [`main_summary`](../../datasets/batch_view/main_summary/reference.md) (archived; no longer generated) had a row for each main ping and included
   its event payload for Firefox versions before 62.
-- [`events`](../../datasets/batch_view/events/reference.md) contains a row for each event received from main pings and event pings. See [`STMO#52582`](https://sql.telemetry.mozilla.org/queries/52582/source).
+- [`events`](../../datasets/batch_view/events/reference.md) contains a row for each event received from main pings and event pings. This is a legacy dataset: the underlying `telemetry_derived.events_v1` table is deprecated, with a deletion date of 2027-01-01. See [`STMO#52582`](https://sql.telemetry.mozilla.org/queries/52582/source).
 - For applications that collect events through Glean, each application has a separate `events` dataset.
 - For Glean applications, the generated `<app>.events_stream` table (e.g. `firefox_desktop.events_stream`) is the current table for event data, with one row per event. It is built daily from the application's `events` ping data.
 - Some server-side applications (`accounts_backend`, `relay_backend`, `syncstorage` and `subscription_platform_backend`) also have `events_stream_v1` tables.
