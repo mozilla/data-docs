@@ -87,6 +87,7 @@ This includes previously manual and error-prone steps such as updating the ping 
   - There is [more documentation about accessing Glean data](../../cookbooks/accessing_glean_data.md).
 
 - For experimentation, you can use [Nimbus SDK](https://github.com/mozilla/application-services/blob/main/components/nimbus/README.md), which integrates with Glean.
+- [Flows](https://github.com/mozilla/glean/blob/main/docs/user/user/flows/index.md) group events into bounded user tasks. They are declared in `flows.yaml`, events inside an open flow carry a `flows` entry, and a `glean.flow_end` event is recorded when a flow instance closes.
 
 # Contact
 
