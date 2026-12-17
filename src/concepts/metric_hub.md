@@ -167,6 +167,8 @@ level = "gold"
 
 Since metrics aggregate data, a metric SQL definition (`select_expression`) must contain some aggregation method (like `SUM`, `COUNT`, ...) to be valid. Metrics can alternatively declare `aggregation` fields instead of SQL (see below).
 
+Metrics also support the optional fields `bigger_is_better` (default `true`), `analysis_bases` (default enrollments and exposures) and `analysis_units`.
+
 Existing metrics cannot be removed after they have been added to Metric Hub. Other tools or configurations might still reference the
 deleted metric resulting in their computations to break. Instead, to indicate that a metric should no longer be used `deprecated` should
 be set to `true`.
