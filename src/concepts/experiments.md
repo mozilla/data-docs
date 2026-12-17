@@ -5,6 +5,7 @@
 Nimbus is Firefox's cross-platform experimentation tool.
 
 You can learn more about Nimbus at <https://experimenter.info>.
+The current reference for Nimbus events and telemetry is at <https://experimenter.info/data-analysis/telemetry>.
 
 [Jetstream](../datasets/jetstream.md) analyzes Nimbus experiments. Results appear in [Experimenter](https://experimenter.services.mozilla.com).
 
