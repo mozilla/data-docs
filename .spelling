@@ -176,6 +176,7 @@ gzip
 gzipped
 Heka
 hgpush
+Highwind
 HLL
 hoc
 hostname
@@ -298,6 +299,7 @@ pre-defined
 pre-filled
 pre-Glean
 pre-installed
+pre-launch
 pre-loaded
 pre-processes
 pre-release
@@ -358,10 +360,12 @@ Smoot
 SMS
 Sonatype
 SQL
+SQLite
 SRE
 SSL
 SSO
 Stackdriver
+stdout
 STMO
 struct
 structs
@@ -376,6 +380,7 @@ Taskcluster
 TBD
 TCP
 templated
+templating
 timeframe
 timeline
 timelines
