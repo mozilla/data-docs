@@ -6,6 +6,7 @@
 
 All of the changes a user makes in Firefox, like the home page, what toolbars you use, installed addons, saved passwords and your bookmarks, are all stored in a special folder, called a profile.
 Telemetry stores archived and pending pings in the profile directory as well as metadata like the client ID.
+Legacy Telemetry and Glean each have their own `client_id`. Most analyses should use the Glean `client_info.client_id`; the Legacy value is available in Glean as `legacy.telemetry.client_id`.
 
 Every run of Firefox needs a profile. However a single installation can use multiple profiles for different runs.
 The profile folder is stored in a separate place from the Firefox program so that, if something ever goes wrong with Firefox, the profile information will still be there.
@@ -25,6 +26,7 @@ The different cases are described in more detail in the following sections.
 
 There are multiple ways a Firefox profile can be created.
 Some of these behave slightly differently.
+A `new-profile` ping has been sent for new profiles since Firefox 55 (see [real world usage](https://docs.telemetry.mozilla.org/concepts/profile/realworldusage)).
 
 Profiles can be created and managed by the Firefox Profile Manager:
 
@@ -60,6 +62,13 @@ A profile created like this will not be picked up by the Profile Manager.
 Its data will persist after Firefox is closed, but the Profile Manager will not know about it.
 The profile will not turn up in `about:profiles`.
 
+### Selectable profiles and profile groups
+
+Firefox also supports selectable profiles.
+Each profile has a `storeID` (stored in the `toolkit.profiles.storeID` pref and in `profiles.ini`), which is shared by all profiles in the same profile group.
+Each profile group has its own SQLite database at `Profile Groups/<storeID>.sqlite`.
+See the [Firefox source docs on profiles](https://firefox-source-docs.mozilla.org/toolkit/profile/).
+
 ### Profile Reset
 
 A user can reset the profile (see [Refresh Firefox - reset addons and settings](https://support.mozilla.org/en-US/kb/refresh-firefox-reset-add-ons-and-settings)).
@@ -87,11 +96,17 @@ The local `clientID` is reset to a fixed value.
 When a user opts into sending Telemetry data, a new `clientID` is generated and used in subsequent pings.
 The profile itself and the profile creation date are unaffected by this.
 
+A profile group ID is submitted alongside the client ID (`profileGroupId` in Telemetry, e.g. in the [event ping](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/event-ping.html)).
+It is available as the `profile_group_id` column in the generated `firefox_desktop` Glean tables.
+
 ## Profile Creation Date
 
 The _profile creation date_ is the assumed date of initial profile creation.
 However it proved to be not reliable for all cases.
 There are multiple ways this date is determined.
+
+`times.json` also records how a profile came to be in a `source` field (`reset`, `copy` or `backup`).
+Profiles restored from a backup additionally get a `recoveredFromBackup` timestamp.
 
 ### Managed: During Profile Creation
 
@@ -106,7 +121,7 @@ C --> |No| D[Create directory]
 C --> |Yes| E[Write times.json]
 D --> E
 E --> F[Show Browser]
-F --> G[ProfileAge.jsm is called]
+F --> G[ProfileAge.sys.mjs is called]
 G --> J[Read time from times.json]
 J --> S[Return creation date]
 ```
@@ -116,10 +131,11 @@ J --> S[Return creation date]
 ### Unmanaged: Empty profile directory
 
 When `--profile path/to/directory` is passed on the command line, the directory is created if it does not exist, but no `times.json` is written[^2].
-On the first access of the profile creation date (through `ProfileAge.jsm`) the module will detect that the `times.json` is missing.
+On the first access of the profile creation date (through `ProfileAge.sys.mjs`) the module will detect that the `times.json` is missing.
 It will then iterate through all files in the current profile's directory, reading file creation or modification timestamps.
 The oldest of these timestamps is then assumed to be the profile creation date and written to `times.json`.
 Subsequent runs of Firefox will then use this date.
+When `times.json` is missing or unreadable, a `firstUse` timestamp is also written.
 
 ```mermaid
 graph TD
@@ -127,7 +143,7 @@ A[Start Firefox --profile path/to/dir] -->H{path/to/dir exist?}
 H --> |No| K[Create directory]
 K --> F[Show Browser]
 H --> |Yes| F
-F --> O[ProfileAge.jsm is called]
+F --> O[ProfileAge.sys.mjs is called]
 O --> R{times.json exists?}
 R -->|Yes| Q[Read time from times.json]
 R -->|No| L[Scan profile dir for oldest file, write to times.json]
@@ -136,3 +152,8 @@ Q --> S[Return creation date]
 ```
 
 [^2]: Relevant part in the code: [`nsAppRunner::SelectProfile`](https://searchfox.org/mozilla-central/rev/292d295d6b084b43b70de26a42e68513bb7b36a3/toolkit/xre/nsAppRunner.cpp#2357-2363) creating the directory.
+
+## Downstream uses of profile creation date
+
+The profile creation date is used in, for example, the `telemetry.uninstalls_relative_to_profile_creation` view, `main_events_v1`, the LTV tables and a few Jetstream experiment configs in metric-hub.
+There is no canonical metric-hub definition of "profile creation".

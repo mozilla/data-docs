@@ -27,6 +27,7 @@ Derived and cleaned data can also be automatically created at this stage.
 The **Analysis Tools** are used to query and visualize the data.
 This includes [Redash], [Looker], [GLAM] and the [Debug Ping View][gdv].
 Because Glean knows more about the individual data, such as its type and the ranges of acceptable values, it can in many cases provide the most appropriate visualization automatically.
+The Telemetry Measurement Dashboard (TMO) is retired; its data system was turned off on 2024-12-05.
 
 [Redash]: https://sql.telemetry.mozilla.org/
 [Looker]: https://mozilla.cloud.looker.com/
@@ -76,14 +77,18 @@ This includes previously manual and error-prone steps such as updating the ping 
 # How to use Glean
 
 - [Integrate the Glean SDK](https://mozilla.github.io/glean/book/user/adding-glean-to-your-project/index.html) into your product.
+- For server-side collection, which does not use the SDK, `glean_parser` can generate event-logging code for Go, JavaScript/TypeScript, Python and Ruby. See the [server-side guide](https://github.com/mozilla/glean/blob/main/docs/user/user/adding-glean-to-your-project/server.md). Generated code logs JSON lines to stdout by default; the Go output can also build Pub/Sub messages.
 - [Use Looker](https://mozilla.cloud.looker.com/) to build Explores and Dashboards using your product's datasets.
 - If Looker does not provide the necessary Explores you can resort to [using Redash](https://sql.telemetry.mozilla.org/) to write SQL queries & build dashboards using your products datasets, e.g.:
   - `org_mozilla_fenix.baseline`
   - `org_mozilla_fenix.events`
+  - `org_mozilla_fenix.events_stream` (one row per event; recommended over unnesting the `events` column)
   - `org_mozilla_fenix.metrics`
+  - The [Glean Dictionary](https://dictionary.telemetry.mozilla.org/) is the recommended way to find the BigQuery table and column for a given metric.
   - There is [more documentation about accessing Glean data](../../cookbooks/accessing_glean_data.md).
 
 - For experimentation, you can use [Nimbus SDK](https://github.com/mozilla/application-services/blob/main/components/nimbus/README.md), which integrates with Glean.
+- [Flows](https://github.com/mozilla/glean/blob/main/docs/user/user/flows/index.md) group events into bounded user tasks. They are declared in `flows.yaml`, events inside an open flow carry a `flows` entry, and a `glean.flow_end` event is recorded when a flow instance closes.
 
 # Contact
 
@@ -93,6 +98,6 @@ This includes previously manual and error-prone steps such as updating the ping 
 
 # References
 
-- The [Glean SDK](https://github.com/mozilla/glean/) implementation.
+- The [Glean SDK](https://github.com/mozilla/glean/) implementation (building it requires Rust 1.95.0 or newer).
 - [Reporting issues & bugs for the Glean SDK](https://bugzilla.mozilla.org/enter_bug.cgi?product=Data%20Platform%20and%20Tools&component=Glean%3A%20SDK).
 - Datasets documentation (TBD)
