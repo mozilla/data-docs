@@ -25,7 +25,7 @@ so that your communication is forwards compatible.
 
 ## Current user states/segments
 
-Note: a newer `clients_last_seen_v2` view now exists alongside `clients_last_seen_v1`, adding columns not yet described below: `new_profile_7_day_activated_v1`, `new_profile_14_day_activated_v1`, and `new_profile_21_day_activated_v1` (new-profile activation flags), plus a `segment` column that generalizes `activity_segments_v1` using a `days_active_bits` column. See the view source for exact definitions.
+Note: a newer `clients_last_seen_v2` view now exists alongside `clients_last_seen_v1` (and is also exposed via the unversioned `clients_last_seen` view). In v2, `is_regular_user_v3`, `is_new_or_resurrected_v3`, `is_weekday_regular_v1`, `is_allweek_regular_v1`, `is_core_active_v1`, and `activity_segments_v1` are all computed from a new `days_active_bits` column (a day counts as active only if the client both interacted and browsed at least 1 URI), rather than from the `days_seen_bits`/`days_visited_1_uri_bits` columns used in v1 - a stricter definition of "active". v2 also adds `new_profile_7_day_activated_v1`, `new_profile_14_day_activated_v1`, and `new_profile_21_day_activated_v1` (new-profile activation flags), plus a `segment` column that generalizes `activity_segments_v1` using `days_active_bits`. See the view source for exact definitions.
 
 ### Regular users v3
 
