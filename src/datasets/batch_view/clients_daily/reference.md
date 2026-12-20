@@ -61,7 +61,7 @@ Downstream tasks that depend on this dataset include `jetstream`, `operational_m
 
 The data is partitioned by `submission_date`.
 
-As of 2019-11-28, the current version of the `clients_daily` dataset is `v6`.
+As of 2019-11-28, the current version of the `clients_daily` dataset is `v6`. The `attribution` field now includes an `msstoresignedin` sub-field, added via a historical backfill (DENG-10914).
 
 As of Q1 2021, the `telemetry.clients_daily` view points to `clients_daily_joined`, which merges in event-ping, crash (main, content, GPU, RDD, socket, utility, and VR crash counts), and first/second-seen data on top of the `v6` main-ping table. The `clients_daily_joined` view also defaults null `country`, `city`, `geo_subdivision1`, and `geo_subdivision2` fields to `'??'`, unflattens several keyed scalars (such as urlbar and `contextual_services_quicksuggest_*` fields) via `mozfun.map.extract_keyed_scalar_sum`, renames `submission_date` to `submission_date_s3`, and drops a few fields present in `clients_daily_v6` (`active_experiment_id`, `active_experiment_branch`, `total_hours_sum`, and two histogram sum fields) in favor of the processed equivalents.
 
