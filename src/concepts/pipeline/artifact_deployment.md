@@ -33,3 +33,7 @@ View deployment happens together with table deployment in the [`publish_tables_a
 Views that have been defined in bigquery-etl will be tagged with a `managed` label. This label is used to automatically remove views from BigQuery that have been deleted in bigquery-etl. Having this label ensures that manually created views or views created through other tooling won't get deleted as part of this process.
 
 Views get published to `moz-fx-data-shared-prod` and publicly-facing views get published to `mozdata`.
+
+## Managed Table Cleanup
+
+A separate [`bqetl_managed_table_cleanup`](https://github.com/mozilla/telemetry-airflow/blob/main/dags/bqetl_managed_table_cleanup.py) Airflow DAG runs daily to clean up artifacts no longer defined in bigquery-etl. It labels tables whose source directory has been removed as `orphaned_on` and sets a 30-day expiration, and it opens pull requests to delete managed tables and views past their `deletion_date`, requesting review from the table owners.
