@@ -34,6 +34,8 @@ The following options define how data is published:
 - `public_bigquery`: data is publicly available on BigQuery
   - tables will get published in the `mozilla-public-data` GCP project which is accessible
     by everyone, also external users
+  - views over the published tables are published separately so the data stays queryable
+    through internal/private datasets
 - `incremental_export`: determines how data gets split up
   - `true`: data for each `submission_date` gets exported into separate directories (e.g.
     `files/2020-04-15`, `files/2020-04-16`, ...)
