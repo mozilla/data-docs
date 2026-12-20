@@ -80,7 +80,7 @@ different breakdown is desired.
 
 ### Metric-hub segments (for experiment analysis)
 
-These user states are also formalized as [metric-hub](metric_hub.md) `segments` definitions (e.g. `activity_core`, `activity_regular`, `regular_users_v3`, `new_or_resurrected_v3`, `weekday_regular_v1`) in `firefox_desktop.toml`, which Jetstream uses to segment experiment analyses.
+These user states are also formalized as [metric-hub](metric_hub.md) `segments` definitions (e.g. `activity_core`, `activity_regular`, `activity_casual`, `activity_infrequent`, `regular_users_v3`, `new_or_resurrected_v3`, `weekday_regular_v1`, `allweek_regular_v1`) in `firefox_desktop.toml`, which Jetstream uses to segment experiment analyses. The catalog has since grown to include additional, non-activity segments (e.g. geography, OS, and profile-age segments) - see the full list at <https://mozilla.github.io/metric-hub/segments/firefox_desktop/>.
 
 ## Writing queries with user states/segments
 
