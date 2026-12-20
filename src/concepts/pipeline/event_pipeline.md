@@ -127,7 +127,7 @@ On the pipeline side, the event data is made available in different datasets:
 - For applications that collect events through Glean, each application has a separate `events` dataset.
 - For Glean applications, the generated `<app>.events_stream` table (e.g. `firefox_desktop.events_stream`) is the current table for event data, with one row per event. It is built daily from the application's `events` ping data.
 - Some server-side applications (`accounts_backend`, `relay_backend`, `syncstorage` and `subscription_platform_backend`) also have `events_stream_v1` tables.
-- [`events_daily`](../../datasets/bigquery/events_daily/reference.md) (generated for Firefox Desktop, Fenix, and Mozilla VPN; not available for other Glean applications) encodes each client-day's events as a compressed string of Unicode characters, for use with the `mozfun.event_analysis` functions for funnel and event-count analysis. The Firefox Desktop version of this table (`telemetry_derived.events_daily_v1`) is deprecated and no longer actively scheduled (see [bug 1805722](https://bugzilla.mozilla.org/show_bug.cgi?id=1805722)).
+- [`events_daily`](../../datasets/bigquery/events_daily/reference.md) (generated for Fenix and Mozilla VPN; not available for other Glean applications) encodes each client-day's events as a compressed string of Unicode characters, for use with the `mozfun.event_analysis` functions for funnel and event-count analysis. The Firefox Desktop version of this table (`telemetry_derived.events_daily_v1`) is deprecated and no longer actively scheduled (see [bug 1805722](https://bugzilla.mozilla.org/show_bug.cgi?id=1805722)).
 
 # Data tooling
 
