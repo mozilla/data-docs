@@ -26,6 +26,8 @@ Tables get deployed through the [`publish_tables_and_views` Airflow task](https:
 
 Static tables, which are deployed from CSV files rather than generated SQL, are published separately via the `publish_static_tables` task for `moz-fx-data-shared-prod` and `mozdata`.
 
+After tables and views are deployed, the `publish_bigeye_monitors` task in the `bqetl_artifact_deployment` DAG pushes merged `bigconfig.yml` monitor definitions to [Bigeye](https://github.com/mozilla/bigquery-etl/blob/main/docs/reference/bigconfig.md) via the Bigeye CLI.
+
 ## View Deployment
 
 View deployment happens together with table deployment in the [`publish_tables_and_views` Airflow task](https://workflow.telemetry.mozilla.org/tree?dag_id=bqetl_artifact_deployment), which replaced the former separate `publish_views` task. This task will run all SQL generators, which ensures that SQL for generated views will be available. Only views with either changes to their SQL definition, schema, metadata or newly created views will be deployed.
