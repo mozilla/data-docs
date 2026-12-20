@@ -47,7 +47,8 @@ The following options define how data is published:
 
 Data for `public_json` gets published when the query runs in Airflow, and metadata of available public
 data on Cloud Storage is updated daily through a separate Airflow task. Tables flagged `public_bigquery`
-are deployed to the `mozilla-public-data` project nightly via the `bqetl_artifact_deployment` Airflow DAG.
+are deployed to the `mozilla-public-data` project via the `bqetl_artifact_deployment` Airflow DAG,
+which runs on merges to `main` and after schema deploys rather than on a nightly schedule.
 
 More information about accessing public data can be found in
 [Accessing Public Data](../cookbooks/public_data.md).
