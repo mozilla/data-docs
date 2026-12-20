@@ -46,6 +46,8 @@ The following options define how data is published:
   - `false`: the entire table data gets updated
 - `review_bugs`: list of Bugzilla bug numbers of the data review; required, and enforced by CI validation, whenever `public_bigquery` or `public_json` is set
 - `legacy`: set to `true` to indicate a dataset that selects only from legacy Telemetry
+- static tables (CSV-based) are deployed separately via a `publish_static_tables` task that is
+  also part of the `bqetl_artifact_deployment` Airflow DAG
 
 Data for `public_json` gets published when the query runs in Airflow, and metadata of available public
 data on Cloud Storage is updated daily through a separate Airflow task. Tables flagged `public_bigquery`
