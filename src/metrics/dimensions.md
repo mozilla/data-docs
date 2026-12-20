@@ -10,7 +10,17 @@ Table of contents with links to dimensions.
 
 ---
 
-Dimensions can also be defined or overridden at the project level: an OpMon project config (`opmon/<project>.toml`) may declare its own local `[dimensions.*]` blocks, or reference platform-level dimensions from `definitions/<platform>.toml` by slug in `project.population.dimensions`.
+Dimensions can also be defined or overridden at the project level: an OpMon project config (`opmon/<project>.toml`) may declare its own local `[dimensions.*]` blocks, or reference platform-level dimensions from `definitions/<platform>.toml` by slug in `project.population.dimensions`. For example, `opmon/performance-review-kenya-2.toml` defines a local dimension:
+
+toml
+[project.population]
+dimensions = ["country"]
+
+[dimensions.country]
+data_source = "baseline_US_and_KE"
+select_expression = "metadata.geo.country"
+friendly_name = "country"
+description = "KE for Kenya or US for USA"
 
 ## {{Dimension Name}}
 
