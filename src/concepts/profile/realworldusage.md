@@ -44,7 +44,7 @@ What we imagine a typical user to be. Someone who buys a computer, always uses a
 
 ![](images/regular-user.png)
 
-In Telemetry, this user would just show up as a single client ID.
+In Telemetry, this user would just show up as a single client ID. Resetting the profile does not change the client ID, but opting back in to Telemetry after opting out generates a new one.
 
 Assuming they went through our normal funnel, they should show up once in Google Analytics as a download and once in stub installer pings as a new installation (if they used a stub installer).
 
