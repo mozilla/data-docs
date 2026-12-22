@@ -5,6 +5,7 @@ Until [Firefox on Glean] is finished, the Probe Dictionary is the best way to lo
 
 Note that the Probe Dictionary has not kept pace with many changes that have made to the Mozilla data platform in the last couple of years.
 However, with some knowledge of how Firefox and the data platform work, you can still quickly find the data that you need.
+To find the legacy probe behind a Glean metric, look at the `telemetry_mirror` field in the Glean metric's definition.
 If you have questions, don't hesitate to [ask for help].
 
 ## How to use
