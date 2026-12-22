@@ -16,6 +16,7 @@ As its content is generated entirely from publicly available source code in Fire
 From the top level, you can search for a probe by name, descriptive, or other category by entering the appropriate text in the search box.
 
 If you click on a probe, you can get more information on it including a reference to its definition in the source code as well as information on how to get the data submitted by this probe in some of our data tools like STMO and the Telemetry Dashboard.
+The Looker Event Counts explore also still uses legacy data for Firefox Desktop, so you need the Probe Dictionary to look up events there.
 
 ## Common Questions
 
