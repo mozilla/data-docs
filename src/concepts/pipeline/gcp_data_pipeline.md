@@ -127,6 +127,9 @@ including things like HTTP headers, GeoIP information, and submission timestamp.
 Messages that pass _successfully_ through all these steps are written to another
 PubSub **Decoded** topic.
 
+A Dataflow republisher job reads the Decoded topic and republishes messages to
+lower-volume derived topics, such as monitoring sample topics and per-doctype topics.
+
 A failure in any of these steps results in messages being sent to the **Errors** sink.
 This separates invalid data from valid data, while still making it available for
 monitoring and debugging.
