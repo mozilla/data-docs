@@ -79,6 +79,8 @@ message body of optionally-gzipped JSON.
 
 These messages are forwarded to a PubSub message queue with minimal processing,
 and made available in a **Raw** topic.
+If PubSub is unavailable, the edge spools messages to disk, and it only forwards
+a message after returning 200 to the client.
 
 A Kubernetes `Raw Sink` job (part of the [`ingestion-sink`][ingestion-sink]
 service) reads this topic and writes the raw messages to a BigQuery
