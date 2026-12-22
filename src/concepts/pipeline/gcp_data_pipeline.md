@@ -98,6 +98,9 @@ These pings are not written to `payload_bytes_raw`. See
 Once the raw data has been added to the PubSub queue, it's time to process it.
 
 The decoder is implemented as a [Dataflow] job, and is written in Java.
+There are three pipeline families (`telemetry`, `structured` and `stub_installer`),
+each with its own raw, decoded and error topics, and there is one decoder job
+per family and input topic.
 
 The decoding process tackles decompression, parsing, validation, deduplication,
 and enrichment of incoming messages.
