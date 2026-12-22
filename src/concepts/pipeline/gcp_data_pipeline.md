@@ -90,6 +90,12 @@ recovery and backfill purposes.
 
 If there is a processing error or data-loss downstream in the pipeline, this is an important fail-safe.
 
+The `ingestion-sink` runs as separate workloads for each pipeline family and sink type
+(`decoded-payload`, which is the live sink, `raw-raw`, `error-raw` and `loader`).
+They are deployed through ArgoCD and autoscaled with KEDA based on
+`oldest_unacked_message_age`, except the loader and stub-installer workloads,
+which have fixed replica counts.
+
 Server applications using Glean skip the edge. They either log pings to `stdout`,
 which a Cloud Logging sink forwards to PubSub, or publish them to PubSub directly.
 These pings are not written to `payload_bytes_raw`. See
