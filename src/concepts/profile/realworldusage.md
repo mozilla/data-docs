@@ -30,7 +30,7 @@ The above image illustrates all the layers that sit between a user acquiring and
 - 7: Firefox profile
   - The profile Firefox uses during a user's session.
   - A user can create multiple Firefox profiles using the Firefox Profile Manager, or by specifying a custom directory to use at startup. More details [here](profile_creation.md).
-  - This is the entity that we see in Telemetry. Profiles send pings to Telemetry with a client ID as its identifier.
+  - This is the entity that we see in Telemetry. Profiles send pings to Telemetry with a client ID as its identifier. Legacy Telemetry and Glean client IDs differ; the legacy value is exposed in Glean as `legacy.telemetry.client_id`.
 
 ## Desktop Browser Use Cases
 
