@@ -62,6 +62,7 @@ Assuming they went through our normal funnel, they would show up once in Google 
 In the Desktop KPI, the `udf.desktop_kpi_population` UDF classifies each row. For example, BrowserStack (`R1`) and disposable automation profiles (`R2`, `R3`) are excluded, while multi-profile users with 1-5 prior profiles in their group are counted (`R4`).
 
 However, any subsequent new Firefox profile creations would not have any corresponding downloads or installations.
+The `firefox_desktop_derived.profile_group_prior_profiles_v1` table has one row per profile with `prior_profiles`, the number of other profiles in the same profile group first seen on an earlier date, computed once on the profile's first day.
 Since Firefox 55 however, any newly created profile will send a "new-profile" ping. This is a legacy Telemetry ping; Glean is the newer system.
 
 #### Shared Computer
