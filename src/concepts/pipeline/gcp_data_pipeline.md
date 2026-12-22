@@ -169,7 +169,7 @@ Historical raw ping data is stored in **[historical ping tables][table layout]**
 also known as **stable tables**.
 These tables include only completed days of data, are populated once a day
 shortly after midnight UTC.
-The Airflow `copy_deduplicate` DAG runs a copy_deduplicate query for each live table
+The Airflow `copy_deduplicate` DAG runs a `copy_deduplicate` query for each live table
 to populate the matching stable table. Some tables, including `telemetry_live.main_v5`,
 `telemetry_live.event_v4` and `firefox_desktop_live.metrics_v1`, are split out into
 separate tasks, and the last of these is copied in hourly slices.
