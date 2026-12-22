@@ -98,6 +98,9 @@ which have fixed replica counts.
 
 Server applications using Glean skip the edge. They either log pings to `stdout`,
 which a Cloud Logging sink forwards to PubSub, or publish them to PubSub directly.
+Directly published messages must carry the `document_namespace`, `document_type`,
+`document_version` and `document_id` attributes; messages missing any of them go
+to the error topic.
 These pings are not written to `payload_bytes_raw`. See
 [Adding Glean to your Server Application][glean-server] in the Glean book.
 
