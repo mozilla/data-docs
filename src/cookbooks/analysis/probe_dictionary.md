@@ -5,6 +5,7 @@ Until [Firefox on Glean] is finished, the Probe Dictionary is the best way to lo
 
 Note that the Probe Dictionary has not kept pace with many changes that have made to the Mozilla data platform in the last couple of years.
 However, with some knowledge of how Firefox and the data platform work, you can still quickly find the data that you need.
+To find the legacy probe behind a Glean metric, look at the `telemetry_mirror` field in the Glean metric's definition.
 If you have questions, don't hesitate to [ask for help].
 
 ## How to use
@@ -15,6 +16,7 @@ As its content is generated entirely from publicly available source code in Fire
 From the top level, you can search for a probe by name, descriptive, or other category by entering the appropriate text in the search box.
 
 If you click on a probe, you can get more information on it including a reference to its definition in the source code as well as information on how to get the data submitted by this probe in some of our data tools like STMO and the Telemetry Dashboard.
+The Looker Event Counts explore also still uses legacy data for Firefox Desktop, so you need the Probe Dictionary to look up events there.
 
 ## Common Questions
 

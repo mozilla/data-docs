@@ -5,6 +5,7 @@
 # where filename is relative to this configuration file
 1KiB
 200-tab
+21-day
 24-hour
 28-day
 365-day
@@ -35,10 +36,12 @@ APIs
 APK
 app
 apps
+ArgoCD
 Armagaddon
 AsciiDoc
 ATMO
 autofill
+autoscaled
 autoscaling
 Avro
 Awesomebar
@@ -203,6 +206,7 @@ JSON
 JSONSchema
 Jupyter
 JupyterLab
+KEDA
 Klar
 KPI
 KPIs
@@ -235,6 +239,7 @@ metastore
 Miroglio
 Mocli
 monetizable
+MozCloud
 mozanalysis
 Mozfun
 mozilla-datahub-ingestion
@@ -328,6 +333,7 @@ RDD
 Redash
 README
 reimagines
+republisher
 reprocessing
 resampling
 rustc

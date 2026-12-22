@@ -79,17 +79,28 @@ message body of optionally-gzipped JSON.
 
 These messages are forwarded to a PubSub message queue with minimal processing,
 and made available in a **Raw** topic.
+The edge returns 200 only once a message has been published to PubSub or, if publishing fails,
+written to a disk queue that is retried in the background. If neither succeeds, it returns an error.
 
 A Kubernetes `Raw Sink` job (part of the [`ingestion-sink`][ingestion-sink]
-service) reads this topic and writes the raw messages to a BigQuery
+service, which since 2025 runs on the shared MozCloud GKE cluster) reads this topic and writes the raw messages to a BigQuery
 `payload_bytes_raw` sink (historically called _Landfill_).
 This raw data is not used for analysis, but is stored in its raw form for
 recovery and backfill purposes.
 
 If there is a processing error or data-loss downstream in the pipeline, this is an important fail-safe.
 
+The `ingestion-sink` runs as separate workloads for each pipeline family and sink type
+(`decoded-payload`, which is the live sink, `raw-raw`, `error-raw` and `loader`).
+They are deployed through ArgoCD and autoscaled with KEDA based on
+`oldest_unacked_message_age`, except the loader and stub-installer workloads,
+which have fixed replica counts.
+
 Server applications using Glean skip the edge. They either log pings to `stdout`,
 which a Cloud Logging sink forwards to PubSub, or publish them to PubSub directly.
+Directly published messages must carry the `document_namespace`, `document_type`,
+`document_version` and `document_id` attributes; messages missing any of them go
+to the error topic.
 These pings are not written to `payload_bytes_raw`. See
 [Adding Glean to your Server Application][glean-server] in the Glean book.
 
@@ -98,6 +109,9 @@ These pings are not written to `payload_bytes_raw`. See
 Once the raw data has been added to the PubSub queue, it's time to process it.
 
 The decoder is implemented as a [Dataflow] job, and is written in Java.
+There are three pipeline families (`telemetry`, `structured` and `stub_installer`),
+each with its own raw, decoded and error topics, and there is one decoder job
+per family and input topic.
 
 The decoding process tackles decompression, parsing, validation, deduplication,
 and enrichment of incoming messages.
@@ -115,6 +129,9 @@ including things like HTTP headers, GeoIP information, and submission timestamp.
 
 Messages that pass _successfully_ through all these steps are written to another
 PubSub **Decoded** topic.
+
+A Dataflow republisher job reads the Decoded topic and republishes messages to
+lower-volume derived topics, such as monitoring sample topics and per-doctype topics.
 
 A failure in any of these steps results in messages being sent to the **Errors** sink.
 This separates invalid data from valid data, while still making it available for
@@ -152,6 +169,10 @@ Historical raw ping data is stored in **[historical ping tables][table layout]**
 also known as **stable tables**.
 These tables include only completed days of data, are populated once a day
 shortly after midnight UTC.
+The Airflow `copy_deduplicate` DAG runs a `copy_deduplicate` query for each live table
+to populate the matching stable table. Some tables, including `telemetry_live.main_v5`,
+`telemetry_live.event_v4` and `firefox_desktop_live.metrics_v1`, are split out into
+separate tasks, and the last of these is copied in hourly slices.
 Data in the Stable tables is partitioned by day, and optimized for accessing
 larger time periods. It is also optimized for limiting analysis to a fraction
 of the data using the [`normalized_channel`][norm] and [`sample_id`][sample_id] fields.
