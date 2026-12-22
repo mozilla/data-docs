@@ -59,6 +59,8 @@ We would have no way to know they came from the same computer and user without i
 
 Assuming they went through our normal funnel, they would show up once in Google Analytics as a download and once in stub installer pings as a new installation (if they used a stub installer).
 
+In the Desktop KPI, the `udf.desktop_kpi_population` UDF classifies each row. For example, BrowserStack (`R1`) and disposable automation profiles (`R2`, `R3`) are excluded, while multi-profile users with 1-5 prior profiles in their group are counted (`R4`).
+
 However, any subsequent new Firefox profile creations would not have any corresponding downloads or installations.
 Since Firefox 55 however, any newly created profile will send a "new-profile" ping.
 
@@ -139,15 +141,17 @@ If the Firefox binary / installer was downloaded, there will be a download and i
 ## How might cloned client IDs be detected by telemetry?
 
 There’s no 100% reliable identifier or signature of cloned client IDs. However, several signatures may help identify some of the potential clones while perhaps misidentifying some non-clones or failing to identify all clones.
- 
+
 Generally, cloned client IDs may exhibit the following behavior:
+
 - Client ID has activity in multiple countries at once (but this also captures people that travel between countries or use VPN).
 - Client ID has multiple distinct, overlapping profile histories over the same time span (e.g. chain together main pings using the previous subsession id and subsession id fields, with profile subsession counter as reference. Each client id should, in theory, have a single unbroken chain of main pings. If a client id has overlapping history branches over the same time period, that can be a marker of cloned profiles).
 - Client ID has multiple machine specs at once.
 - Client ID has multiple versions at once (but this also captures clients who upgrade their browser).
 - …
- 
+
 Typical experiment enrollment criteria may restrict client behavior in such a way that complicates the detection of cloned clients (e.g. prevents enrolled clients from exhibiting mismatched versions/ countries). Additionally, the following may be indicative of clones within an experiment:
-- Client ID sends multiple enrollment pings as measured by multiple enrollment IDs (these should be unique to a singular enrollment event). 
+
+- Client ID sends multiple enrollment pings as measured by multiple enrollment IDs (these should be unique to a singular enrollment event).
 - Client ID is in both branches (subset of above case).
 - …
