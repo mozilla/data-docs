@@ -83,7 +83,7 @@ If PubSub is unavailable, the edge spools messages to disk, and it only forwards
 a message after returning 200 to the client.
 
 A Kubernetes `Raw Sink` job (part of the [`ingestion-sink`][ingestion-sink]
-service) reads this topic and writes the raw messages to a BigQuery
+service, which since 2025 runs on the shared MozCloud GKE cluster) reads this topic and writes the raw messages to a BigQuery
 `payload_bytes_raw` sink (historically called _Landfill_).
 This raw data is not used for analysis, but is stored in its raw form for
 recovery and backfill purposes.
