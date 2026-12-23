@@ -50,7 +50,7 @@ CI checks will validate that the structure of the definitions as well as the SQL
 Definitions are part of config files that are written in [TOML](https://toml.io/en/).
 These definitions files are platform-specific and located in the [`definitions/` directory of the metric-hub repository](https://github.com/mozilla/metric-hub/tree/main/definitions). Definitions files are named after the platform they target, for example definitions related to Firefox Desktop are in the `firefox_desktop.toml` file.
 
-Metrics that use the aggregation form (see below) live in the `nimbus/` directory instead: `nimbus/definitions/<app>.toml`, `nimbus/defaults/<app>.toml` (guardrail metrics) and `nimbus/outcomes/<app>/<outcome>.toml`. Highwind prefers the `nimbus/` copy of a metric, while Jetstream reads `definitions/` only.
+Metrics that use the aggregation form (see below) live in the `nimbus/` directory instead: `nimbus/definitions/<app>.toml`, `nimbus/defaults/<app>.toml` (guardrail metrics) and `nimbus/outcomes/<app>/<outcome>.toml`. Highwind prefers the `nimbus/` copy of a metric, while Jetstream reads `definitions/` only. Files under `nimbus/` are stricter than `definitions/`: `aggregation` and `data_source` are required (a `ratio` takes no `data_source`), `select_expression` is not allowed, and keys such as `analysis_bases`, `analysis_units`, `type` and `depends_on` are rejected. A metric name may be declared only once per application across `nimbus/definitions`, `nimbus/defaults` and `nimbus/outcomes`. If the same metric also exists in `definitions/`, both copies must generate the same SQL.
 
 Tool-specific configs (`jetstream/`, `opmon/` and `looker/`) take precedence over `definitions/` when used in that tooling. In all other contexts `definitions/` is the source of truth.
 
@@ -173,7 +173,7 @@ Existing metrics cannot be removed after they have been added to Metric Hub. Oth
 deleted metric resulting in their computations to break. Instead, to indicate that a metric should no longer be used `deprecated` should
 be set to `true`.
 
-Instead of `select_expression`, a metric can declare an `aggregation` (for example `sum`, `sum_where`, `count`, `count_where`, `any` or `recency_within`) together with related fields such as `column`, `where`, `within_days` and `threshold`. A metric may not declare both. The config parser generates the SQL from these fields. Currently these metrics are defined under `nimbus/` only (see above).
+Instead of `select_expression`, a metric can declare an `aggregation` (`sum`, `sum_where`, `count`, `count_where`, `count_days`, `any`, `recency_within` or `ratio`) together with related fields such as `column`, `where`, `within_days` and `threshold`. A `ratio` takes `numerator` and `denominator` instead of `column`, `where` and `within_days`, and takes no `data_source`. A metric may not declare both. The config parser generates the SQL from these fields. Currently these metrics are defined under `nimbus/` only (see above).
 
 #### Statistics
 
