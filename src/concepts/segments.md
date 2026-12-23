@@ -37,7 +37,7 @@ This user state contains clients who sent pings on _at least 14_ of the previous
 
 `clients_last_seen.is_new_or_resurrected_v3`
 
-This user state contains clients who sent pings on _none_ of the previous 27 days. As of February 2020 this user state contained approximately 4% of DAU and its users had a 1-week retention of approximately 30%.
+This user state contains clients who were active (see above) on _none_ of the previous 27 days. As of February 2020 this user state contained approximately 4% of DAU and its users had a 1-week retention of approximately 30%.
 
 ### Weekday regulars v1
 
