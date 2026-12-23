@@ -348,7 +348,7 @@ To render queries into raw SQL queries use the `./bqetl query render path/to/que
 
 ### Using Metrics in Python Scripts
 
-Metric definitions can also be imported into Python scripts by using the [`mozilla-metric-config-parser`](https://github.com/mozilla/metric-config-parser). This library automatically parses the definitions in Metric Hub and returns their Python type representations.
+Metric definitions can also be imported into Python scripts by using the [`mozilla-metric-config-parser`](https://github.com/mozilla/metric-hub/tree/HEAD/lib/metric-config-parser), which now lives in the `lib/` directory of metric-hub (the standalone `metric-config-parser` repository has moved). This library automatically parses the definitions in Metric Hub and returns their Python type representations.
 
 ```python
 from metric_config_parser.config import ConfigCollection
