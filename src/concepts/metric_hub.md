@@ -58,7 +58,7 @@ Generally, configuration files have four main sections: `[data_sources]`, `[metr
 
 Lines starting with a `#` are comments and have no effect.
 
-The `featmon/` directory holds per-app configs for Nimbus feature monitoring, similar to `opmon/`.
+The `featmon/` directory holds per-app configs for Nimbus feature monitoring, similar to `opmon/`. There is one `<app>.toml` file per application, and the BigQuery dataset is inferred from the filename. Each `[data_sources.<name>]` takes a `table_name` and a `type` (`metrics`, `event_stream` or `clients_daily`), and optionally an `analysis_unit_id` (default `client_info.client_id`) and `dimensions`. Features are defined under `[features.<key>]` (with an optional `slug` for hyphenated feature slugs) and list their metrics in `metrics_by_source.<source>.<type>`, where the type is one of `boolean`, `quantity`, `labeled_counter`, `labeled_boolean`, `string` or `event`.
 
 ### `[data_sources]` Section
 
