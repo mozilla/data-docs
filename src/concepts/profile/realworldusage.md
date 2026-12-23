@@ -98,6 +98,8 @@ As with the Multi-Profile User and Shared Computer case, even though there could
 
 #### Migrations
 
+Clients that trigger a profile restore are tracked in `firefox_desktop_derived.profile_restore_clients_v1`, which is built from the Glean `firefox_desktop.profile_restore` ping.
+
 ##### Type 1: Migrate Disk Image
 
 A user has a backup of their disk image and when they switch to a new computer or their current computer crashes, they simply reboot from the old disk image.
