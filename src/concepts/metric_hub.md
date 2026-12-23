@@ -45,7 +45,7 @@ In the context of metric-hub there are two key concepts:
 ## Adding definitions
 
 To add or update a project configuration, open a pull request against [metric-hub](https://github.com/mozilla/metric-hub).
-CI checks will validate that the structure of the definitions as well as the SQL syntax is correct. A review by data science is required before changes can get merged. For Jetstream, CI reruns experiment analysis when defaults or experiment configs change; the `[ci rerun-skip]` tag skips these reruns.
+CI checks will validate that the structure of the definitions as well as the SQL syntax is correct. A review by data science is required before changes can get merged. For Jetstream, CI reruns experiment analysis when defaults or experiment configs change: changing `jetstream/defaults` reruns all live experiments plus completed ones that ended within the past 90 days, and changing or adding a custom experiment config reruns that experiment, even if it has ended. The `[ci rerun-skip]` tag skips these reruns (`[ci rerun_skip]`, `[ci skip-rerun]` and `[ci skip_rerun]` are also accepted). Reruns can also be triggered manually with the `jetstream_rerun` DAG.
 
 Definitions are part of config files that are written in [TOML](https://toml.io/en/).
 These definitions files are platform-specific and located in the [`definitions/` directory of the metric-hub repository](https://github.com/mozilla/metric-hub/tree/main/definitions). Definitions files are named after the platform they target, for example definitions related to Firefox Desktop are in the `firefox_desktop.toml` file.
