@@ -1,5 +1,7 @@
 # Longitudinal Reference
 
+> This dataset is obsolete and is no longer maintained. It is kept for historical reference; do not use it for new analyses.
+
 <!-- toc -->
 
 # Introduction
