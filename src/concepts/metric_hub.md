@@ -173,7 +173,7 @@ Existing metrics cannot be removed after they have been added to Metric Hub. Oth
 deleted metric resulting in their computations to break. Instead, to indicate that a metric should no longer be used `deprecated` should
 be set to `true`.
 
-Instead of `select_expression`, a metric can declare an `aggregation` (`sum`, `sum_where`, `count`, `count_where`, `count_days`, `any`, `recency_within` or `ratio`) together with related fields such as `column`, `where`, `within_days` and `threshold`. A `ratio` takes `numerator` and `denominator` instead of `column`, `where` and `within_days`, and takes no `data_source`. A metric may not declare both. The config parser generates the SQL from these fields. Currently these metrics are defined under `nimbus/` only (see above).
+Instead of `select_expression`, a metric can declare an `aggregation` (`sum`, `sum_where`, `count`, `count_where`, `count_days`, `any`, `recency_within` or `ratio`) together with related fields such as `column`, `where`, `within_days` and `threshold`. A `ratio` takes `numerator` and `denominator` instead of `column`, `where` and `within_days`, and takes no `data_source`. A metric may not declare both. The config parser generates the SQL from these fields. Currently these metrics are defined under `nimbus/` only (see above), because older parser releases ignore unknown keys and would read such a metric in `definitions/` as having no SQL.
 
 #### Statistics
 
