@@ -43,6 +43,7 @@
       - [Access](cookbooks/bigquery/access.md)
       - [Writing Queries](cookbooks/bigquery/querying.md)
       - [Optimization](cookbooks/bigquery/optimization.md)
+      - [Recovering Data](cookbooks/bigquery/recovery.md)
       - [Accessing Desktop Data](cookbooks/bigquery/accessing_desktop_data.md)
       - [Accessing Glean Data](cookbooks/accessing_glean_data.md)
       - [Accessing Additional Properties](cookbooks/additional_props.md)
