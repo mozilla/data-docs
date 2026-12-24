@@ -27,6 +27,7 @@ The above image illustrates all the layers that sit between a user acquiring and
   - The installed Firefox program on a given disk image.
   - Since Firefox is usually installed in a system directory, the single installation of Firefox will be shared by all the OS user profiles in the disk image.
   - Stub installers are instrumented with pings to report new install counts, however, full binaries are not.
+  - The `firefox_desktop_derived.desktop_installs_v1` table ties installs to the acquisition funnel.
 - 7: Firefox profile
   - The profile Firefox uses during a user's session.
   - A user can create multiple Firefox profiles using the Firefox Profile Manager, or by specifying a custom directory to use at startup. More details [here](profile_creation.md).
@@ -96,6 +97,8 @@ If the disk image was copied after the Firefox installation but before an initia
 As with the Multi-Profile User and Shared Computer case, even though there could be multiple Firefox profiles in this use case, there will only be one download and install event.
 
 #### Migrations
+
+Clients that trigger a profile restore are tracked in `firefox_desktop_derived.profile_restore_clients_v1`, which is built from the Glean `firefox_desktop.profile_restore` ping.
 
 ##### Type 1: Migrate Disk Image
 

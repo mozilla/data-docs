@@ -45,12 +45,12 @@ In the context of metric-hub there are two key concepts:
 ## Adding definitions
 
 To add or update a project configuration, open a pull request against [metric-hub](https://github.com/mozilla/metric-hub).
-CI checks will validate that the structure of the definitions as well as the SQL syntax is correct. A review by data science is required before changes can get merged. For Jetstream, CI reruns experiment analysis when defaults or experiment configs change; the `[ci rerun-skip]` tag skips these reruns.
+CI checks will validate that the structure of the definitions as well as the SQL syntax is correct. A review by data science is required before changes can get merged. For Jetstream, CI reruns experiment analysis when defaults or experiment configs change: changing `jetstream/defaults` reruns all live experiments plus completed ones that ended within the past 90 days, and changing or adding a custom experiment config reruns that experiment, even if it has ended. The `[ci rerun-skip]` tag skips these reruns (`[ci rerun_skip]`, `[ci skip-rerun]` and `[ci skip_rerun]` are also accepted). Reruns can also be triggered manually with the `jetstream_rerun` DAG.
 
 Definitions are part of config files that are written in [TOML](https://toml.io/en/).
 These definitions files are platform-specific and located in the [`definitions/` directory of the metric-hub repository](https://github.com/mozilla/metric-hub/tree/main/definitions). Definitions files are named after the platform they target, for example definitions related to Firefox Desktop are in the `firefox_desktop.toml` file.
 
-Metrics that use the aggregation form (see below) live in the `nimbus/` directory instead: `nimbus/definitions/<app>.toml`, `nimbus/defaults/<app>.toml` (guardrail metrics) and `nimbus/outcomes/<app>/<outcome>.toml`. Highwind prefers the `nimbus/` copy of a metric, while Jetstream reads `definitions/` only.
+Metrics that use the aggregation form (see below) live in the `nimbus/` directory instead: `nimbus/definitions/<app>.toml`, `nimbus/defaults/<app>.toml` (guardrail metrics) and `nimbus/outcomes/<app>/<outcome>.toml`. Highwind prefers the `nimbus/` copy of a metric, while Jetstream reads `definitions/` only. Files under `nimbus/` are stricter than `definitions/`: `aggregation` and `data_source` are required (a `ratio` takes no `data_source`), `select_expression` is not allowed, and keys such as `analysis_bases`, `analysis_units`, `type` and `depends_on` are rejected. A metric name may be declared only once per application across `nimbus/definitions`, `nimbus/defaults` and `nimbus/outcomes`. If the same metric also exists in `definitions/`, both copies must generate the same SQL.
 
 Tool-specific configs (`jetstream/`, `opmon/` and `looker/`) take precedence over `definitions/` when used in that tooling. In all other contexts `definitions/` is the source of truth.
 
@@ -58,7 +58,7 @@ Generally, configuration files have four main sections: `[data_sources]`, `[metr
 
 Lines starting with a `#` are comments and have no effect.
 
-The `featmon/` directory holds per-app configs for Nimbus feature monitoring, similar to `opmon/`.
+The `featmon/` directory holds per-app configs for Nimbus feature monitoring, similar to `opmon/`. There is one `<app>.toml` file per application, and the BigQuery dataset is inferred from the filename. Each `[data_sources.<name>]` takes a `table_name` and a `type` (`metrics`, `event_stream` or `clients_daily`), and optionally an `analysis_unit_id` (default `client_info.client_id`) and `dimensions`. Features are defined under `[features.<key>]` (with an optional `slug` for hyphenated feature slugs) and list their metrics in `metrics_by_source.<source>.<type>`, where the type is one of `boolean`, `quantity`, `labeled_counter`, `labeled_boolean`, `string` or `event`.
 
 ### `[data_sources]` Section
 
@@ -173,7 +173,7 @@ Existing metrics cannot be removed after they have been added to Metric Hub. Oth
 deleted metric resulting in their computations to break. Instead, to indicate that a metric should no longer be used `deprecated` should
 be set to `true`.
 
-Instead of `select_expression`, a metric can declare an `aggregation` (for example `sum`, `sum_where`, `count`, `count_where`, `any` or `recency_within`) together with related fields such as `column`, `where`, `within_days` and `threshold`. A metric may not declare both. The config parser generates the SQL from these fields. Currently these metrics are defined under `nimbus/` only (see above).
+Instead of `select_expression`, a metric can declare an `aggregation` (`sum`, `sum_where`, `count`, `count_where`, `count_days`, `any`, `recency_within` or `ratio`) together with related fields such as `column`, `where`, `within_days` and `threshold`. A `ratio` takes `numerator` and `denominator` instead of `column`, `where` and `within_days`, and takes no `data_source`. A metric may not declare both. The config parser generates the SQL from these fields. Currently these metrics are defined under `nimbus/` only (see above), because older parser releases ignore unknown keys and would read such a metric in `definitions/` as having no SQL.
 
 #### Statistics
 
@@ -348,7 +348,7 @@ To render queries into raw SQL queries use the `./bqetl query render path/to/que
 
 ### Using Metrics in Python Scripts
 
-Metric definitions can also be imported into Python scripts by using the [`mozilla-metric-config-parser`](https://github.com/mozilla/metric-config-parser). This library automatically parses the definitions in Metric Hub and returns their Python type representations.
+Metric definitions can also be imported into Python scripts by using the [`mozilla-metric-config-parser`](https://github.com/mozilla/metric-hub/tree/HEAD/lib/metric-config-parser), which now lives in the `lib/` directory of metric-hub (the standalone `metric-config-parser` repository has moved). This library automatically parses the definitions in Metric Hub and returns their Python type representations.
 
 ```python
 from metric_config_parser.config import ConfigCollection

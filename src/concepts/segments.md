@@ -25,7 +25,7 @@ so that your communication is forwards compatible.
 
 ## Current user states/segments
 
-Note: a newer `clients_last_seen_v2` view now exists alongside `clients_last_seen_v1`, adding columns not yet described below: `new_profile_7_day_activated_v1`, `new_profile_14_day_activated_v1`, and `new_profile_21_day_activated_v1` (new-profile activation flags: the 7-, 14- and 21-day flags are set when a client is 6, 13 and 20 days since first seen respectively and had at least 5 of the first 7, 8 of the first 14, and 12 of the first 21 days active), plus a `segment` column that generalizes `activity_segments_v1` using a `days_active_bits` column. See the view source for exact definitions.
+Note: `telemetry.clients_last_seen` now points to the `clients_last_seen_v2` view (`clients_last_seen_v1` still exists), which has columns not yet described below: `new_profile_7_day_activated_v1`, `new_profile_14_day_activated_v1`, and `new_profile_21_day_activated_v1` (new-profile activation flags: the 7-, 14- and 21-day flags are set when a client is 6, 13 and 20 days since first seen respectively and had at least 5 of the first 7, 8 of the first 14, and 12 of the first 21 days active), plus a `segment` column that currently uses the same logic as `activity_segments_v1`, based on the `days_active_bits` column. See the view source for exact definitions.
 
 ### Regular users v3
 
@@ -37,7 +37,7 @@ This user state contains clients who sent pings on _at least 14_ of the previous
 
 `clients_last_seen.is_new_or_resurrected_v3`
 
-This user state contains clients who sent pings on _none_ of the previous 27 days. As of February 2020 this user state contained approximately 4% of DAU and its users had a 1-week retention of approximately 30%.
+This user state contains clients who were active (see above) on _none_ of the previous 27 days. As of February 2020 this user state contained approximately 4% of DAU and its users had a 1-week retention of approximately 30%.
 
 ### Weekday regulars v1
 
@@ -80,7 +80,7 @@ different breakdown is desired.
 
 ### Metric-hub segments (for experiment analysis)
 
-These user states are also formalized as [metric-hub](metric_hub.md) `segments` definitions (e.g. `activity_infrequent`, `activity_casual`, `activity_core`, `activity_regular`, `regular_users_v3`, `new_or_resurrected_v3`, `weekday_regular_v1`) in `firefox_desktop.toml`, which Jetstream uses to segment experiment analyses.
+These user states are also formalized as [metric-hub](metric_hub.md) `segments` definitions (e.g. `activity_infrequent`, `activity_casual`, `activity_core`, `activity_regular`, `regular_users_v3`, `new_or_resurrected_v3`, `weekday_regular_v1`) in `firefox_desktop.toml`, which Jetstream uses to segment experiment analyses. Experiments can also define ad-hoc segments in their own Jetstream configs (e.g. `is_core_active_v1` and `is_casual_or_infrequent` in `keep-in-dock.toml`).
 
 ## Writing queries with user states/segments
 
