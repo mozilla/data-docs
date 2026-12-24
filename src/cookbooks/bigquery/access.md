@@ -10,6 +10,10 @@ It is worth pointing out that all internal access to BigQuery is logged and peri
 
 ## Interfaces
 
+### Looker
+
+[Looker](../looker/intro.md) is Mozilla's primary tool for exploring data and building dashboards. It queries BigQuery for you, so you don't need to write SQL.
+
 ### STMO (`sql.telemetry.mozilla.org`)
 
 > **⚠** Queries made from STMO are read-only: you cannot create views or tables.
@@ -18,6 +22,10 @@ All users with access to [STMO](../../tools/stmo.md) can access BigQuery using t
 
 - `Telemetry (BigQuery)`
 - `Telemetry Search (BigQuery)`
+
+### Deepnote
+
+[Deepnote](https://deepnote.com/docs) is a collaborative notebook platform for analyzing BigQuery data with SQL and Python. Notebooks can be shared, scheduled, or published as apps. See the [Deepnote guide (requires Mozilla access)](https://mozilla-hub.atlassian.net/wiki/spaces/DATA/pages/2844426309) for how to sign in and connect to BigQuery.
 
 ### BigQuery Console
 
@@ -126,6 +134,10 @@ python -c 'from google.cloud import bigquery; print([d.dataset_id for d in bigqu
 [Colaboratory](https://colab.research.google.com) (Colab) is Jupyter notebook environment, managed by Google and running in the cloud. Notebooks are stored in Google Drive and can be shared in a similar way to Google Docs.
 
 Colab can be used to easily access BigQuery and perform analyses. See the [`Telemetry Hello World` notebook](https://colab.research.google.com/drive/1uXmrPnqzDATiCVH2RNJKD8obIZuofFHx) for an interactive example. Under the hood, it uses the BigQuery API to read and write to BigQuery tables, so access needs to be explicitly provisioned.
+
+### `mozdata` Plugin
+
+The `mozdata` plugin helps AI coding assistants find Mozilla metrics and tables, and write and run BigQuery queries. Queries can run with your own `gcloud` credentials, so set up the [`bq` command-line tool](#using-the-bq-command-line-tool) first. See the [plugin guide (requires Mozilla access)](https://mozilla-hub.atlassian.net/wiki/spaces/DATA/pages/2983788555) for installation and for the additional requirements when working with restricted data.
 
 ## BigQuery Access Request
 
