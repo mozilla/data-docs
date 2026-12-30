@@ -22,6 +22,7 @@ Interactions data related to Firefox Suggest is collected in the following ways.
    Full documentation of the probes is [here](https://firefox-source-docs.mozilla.org/browser/urlbar/firefox-suggest-telemetry.html). The Scalars are available in [Clients Daily](https://docs.telemetry.mozilla.org/datasets/batch_view/clients_daily/reference.html).
 
 2. Interactions with Firefox Suggestions in the urlbar (i.e., clicks, impressions, blocks) are collected using Custom Contextual Services Pings.
+   For desktop Firefox 116 and later, the advertiser data comes from the Glean `firefox_desktop.quick_suggest` ping; versions below 116 use the legacy `contextual_services` quicksuggest tables.
    The Custom Contextual Services Pings contain additional information not available in the standard Scalars and Events, such as the advertiser that provided the recommendation, if any. This data has a much shorter retention period than the data collecting in (1) above. It also does not contain the Firefox Desktop Client ID, and is not join-able by design to any datasets outside of Contextual Services. Full documentation of the probes is [here](https://firefox-source-docs.mozilla.org/browser/urlbar/firefox-suggest-telemetry.html#contextual-services-pings).
 
 3. [Preference Settings](about:preferences) are collected using the standard (legacy) Telemetry system in the Environment.
