@@ -47,6 +47,11 @@ WHERE
   -- AND ...other filters...
 ```
 
+### Cirrus experiments (Glean)
+
+Cirrus experiments use a different path:
+read the `<app>.enrollment` table with event category `cirrus_events`.
+
 ## Tables (Legacy Telemetry)
 
 As of January 2025, legacy telemetry is still used for enrollment and exposure
