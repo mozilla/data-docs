@@ -67,6 +67,10 @@ Desktop DAU is calculated from Legacy Telemetry and mobile DAU from Glean. For m
 
 A processed dataset, such as [Clients Daily](../datasets/batch_view/clients_daily/reference.md). At Mozilla, this is in contrast to a raw ping table which represents (more or less) the raw data submitted by our users.
 
+## Engagement Rate
+
+The engagement rate is [DAU](#dau) divided by [MAU](#mau).
+
 ## Glean
 
 Glean is Mozilla’s product analytics & telemetry solution that provides a consistent experience and behavior across all of our products. Most of Mozilla's mobile apps, including Fenix, have been adapted to use the Glean SDK. For more information, see the [Glean Overview](./glean/glean.md).
