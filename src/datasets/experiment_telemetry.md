@@ -43,8 +43,8 @@ SELECT
 FROM
   `moz-fx-data-shared-prod.firefox_desktop.metrics`
 WHERE
-  `mozfun.map.get_key`(ds.ping_info.experiments, '{experiment_slug}') IS NOT NULL
-  AND DATE(m.submission_timestamp) BETWEEN '<start_date>' AND '<end_date>'
+  `mozfun.map.get_key`(ping_info.experiments, '{experiment_slug}') IS NOT NULL
+  AND DATE(submission_timestamp) BETWEEN '<start_date>' AND '<end_date>'
   AND normalized_channel = 'release'
   -- AND ...other filters...
 ```
