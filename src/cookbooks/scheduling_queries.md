@@ -24,6 +24,8 @@ Also, since the procedure for scheduling a query in this way is submitting a pul
 
 For more information on how to use this approach, see [A quick guide to creating a derived dataset with bigquery-etl](https://mozilla.github.io/bigquery-etl/cookbooks/creating_a_derived_dataset/).
 
+Scheduling options are described in the [bigquery-etl scheduling reference](https://github.com/mozilla/bigquery-etl/blob/main/docs/reference/scheduling.md). DAG options include `catchup`, `max_active_runs` and `max_active_tis_per_dag`, and the default of a query's `partition_parameter` depends on the table's partitioning type (day, hour, month or year).
+
 Note that new DAGs are deployed in a paused state by default; you'll need to manually unpause the DAG via the Airflow UI on workflow.telemetry.mozilla.org before it will run on its schedule. See [Airflow Gotcha's](https://docs.telemetry.mozilla.org/concepts/airflow_gotchas.html) for details.
 
 ### Testing changes before deploying
