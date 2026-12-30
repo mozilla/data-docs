@@ -82,4 +82,4 @@ There are two datasets, containing data from the production and stage databases:
 - `moz-fx-data-shared-prod.accounts_db_external`
 - `moz-fx-data-shared-prod.accounts_db_nonprod_external`
 
-These datasets are restricted to a specific workgroup. Some user-facing views are available in `mozdata.accounts_db`.
+These datasets are restricted to a specific workgroup. Some user-facing views are available in `mozdata.accounts_db`: `accounts_aggregates` (aggregate counts of accounts, including inactive ones not captured in telemetry), `fxa_accounts` and `fxa_oauth_clients`.
