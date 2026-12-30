@@ -71,6 +71,8 @@ There are two additional legacy event types described below:
 
 Note that the BigQuery [ETL jobs](https://github.com/mozilla/bigquery-etl/tree/main/sql) run daily.
 
+FxA content server events are now included in the `firefox_accounts_derived.fxa_gcp_stdout_events_v1` ETL; `fxa_content_events_v1` is no longer scheduled.
+
 ## Service databases
 
 Transactional databases used by Mozilla Accounts services are replicated to BigQuery. You can find table schemas in [Ecosystem Platform documentation](https://github.com/mozilla/ecosystem-platform/blob/master/docs/reference/database-structure.md).
