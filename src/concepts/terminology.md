@@ -61,7 +61,7 @@ A set of data, which includes ping data, derived datasets, etc.; sometimes it is
 
 Daily Active Users - The number of unique [client ids](#client-id) that are active each day. What counts as "active" differs by product: for Firefox Desktop, a client must have at least one mouse or keyboard activity and visit at least one URI; for mobile browsers (Firefox, Focus and Klar), a client must have nonzero session length.
 
-For more details, see the [DAU Metric](https://mozilla-hub.atlassian.net/wiki/spaces/DATA/pages/314704478/Daily+Active+Users+DAU+Metric) page on Confluence.
+Desktop DAU is calculated from Legacy Telemetry and mobile DAU from Glean. For more details, see the [DAU Metric](https://mozilla-hub.atlassian.net/wiki/spaces/DATA/pages/314704478/Daily+Active+Users+DAU+Metric) page on Confluence.
 
 ## Derived Dataset
 
