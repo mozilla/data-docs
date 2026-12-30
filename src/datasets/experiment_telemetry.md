@@ -30,7 +30,9 @@ You can find the slug associated with an experiment in Experimenter.
 
 Glean tables include a `ping_info` column with `experiments` mapping from
 experiment slug to a struct containing information about the experiment,
-including `branch`.
+including `branch`, as well as `extra.type` and `extra.enrollment_id`.
+The `mozfun.glean.legacy_compatible_experiments` function converts
+`ping_info.experiments` into key and branch pairs.
 
 You can query for enrolled clients using a query like:
 
@@ -41,11 +43,16 @@ SELECT
 FROM
   `moz-fx-data-shared-prod.firefox_desktop.metrics`
 WHERE
-  `mozfun.map.get_key`(ds.ping_info.experiments, '{experiment_slug}') IS NOT NULL
-  AND DATE(m.submission_timestamp) BETWEEN '<start_date>' AND '<end_date>'
+  `mozfun.map.get_key`(ping_info.experiments, '{experiment_slug}') IS NOT NULL
+  AND DATE(submission_timestamp) BETWEEN '<start_date>' AND '<end_date>'
   AND normalized_channel = 'release'
   -- AND ...other filters...
 ```
+
+### Cirrus experiments (Glean)
+
+Cirrus experiments use a different path:
+read the `<app>.enrollment` table with event category `cirrus_events`.
 
 ## Tables (Legacy Telemetry)
 

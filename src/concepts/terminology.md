@@ -59,13 +59,17 @@ A set of data, which includes ping data, derived datasets, etc.; sometimes it is
 
 ## DAU
 
-Daily Active Users - The number of unique [client ids](#client-id) that are active each day.
+Daily Active Users - The number of unique [client ids](#client-id) that are active each day. What counts as "active" differs by product: for Firefox Desktop, a client must have at least one mouse or keyboard activity and visit at least one URI; for mobile browsers (Firefox, Focus and Klar), a client must have nonzero session length.
 
-For more details, see the [DAU Metric](https://mozilla-hub.atlassian.net/wiki/spaces/DATA/pages/314704478/Daily+Active+Users+DAU+Metric) page on Confluence.
+Desktop DAU is calculated from Legacy Telemetry and mobile DAU from Glean. For more details, see the [DAU Metric](https://mozilla-hub.atlassian.net/wiki/spaces/DATA/pages/314704478/Daily+Active+Users+DAU+Metric) page on Confluence. Pre-aggregated DAU, WAU and MAU values are available in the change-controlled `moz-fx-data-shared-prod.telemetry.active_users_aggregates` view.
 
 ## Derived Dataset
 
 A processed dataset, such as [Clients Daily](../datasets/batch_view/clients_daily/reference.md). At Mozilla, this is in contrast to a raw ping table which represents (more or less) the raw data submitted by our users.
+
+## Engagement Rate
+
+The engagement rate is [DAU](#dau) divided by [MAU](#mau).
 
 ## Glean
 

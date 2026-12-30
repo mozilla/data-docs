@@ -25,13 +25,13 @@ so that your communication is forwards compatible.
 
 ## Current user states/segments
 
-Note: `telemetry.clients_last_seen` now points to the `clients_last_seen_v2` view (`clients_last_seen_v1` still exists), which has columns not yet described below: `new_profile_7_day_activated_v1`, `new_profile_14_day_activated_v1`, and `new_profile_21_day_activated_v1` (new-profile activation flags: the 7-, 14- and 21-day flags are set when a client is 6, 13 and 20 days since first seen respectively and had at least 5 of the first 7, 8 of the first 14, and 12 of the first 21 days active), plus a `segment` column that currently uses the same logic as `activity_segments_v1`, based on the `days_active_bits` column. See the view source for exact definitions.
+Note: `telemetry.clients_last_seen` now points to the `clients_last_seen_v2` view (`clients_last_seen_v1` still exists; the underlying `telemetry_derived.clients_last_seen_v2` table is labelled `legacy: true`), which has columns not yet described below: `new_profile_7_day_activated_v1`, `new_profile_14_day_activated_v1`, and `new_profile_21_day_activated_v1` (new-profile activation flags: the 7-, 14- and 21-day flags are set when a client is 6, 13 and 20 days since first seen respectively and had at least 5 of the first 7, 8 of the first 14, and 12 of the first 21 days active), plus a `segment` column that currently uses the same logic as `activity_segments_v1`, based on the `days_active_bits` column. See the view source for exact definitions. In the current view, `is_regular_user_v3`, `is_new_or_resurrected_v3`, `is_weekday_regular_v1`, `is_allweek_regular_v1`, `is_core_active_v1` and `activity_segments_v1` are computed from `days_active_bits`, where a day counts as active only if `active_hours_sum > 0` and the URI count is greater than 0 (`days_seen_bits` is still any ping, and `days_visited_1_uri_bits` is at least 1 URI). `clients_last_seen_v1` computes these from `days_seen_bits` (regular, new/resurrected, weekday/all-week) or `days_visited_1_uri_bits` (core active, activity segments).
 
 ### Regular users v3
 
 `clients_last_seen.is_regular_user_v3`
 
-This user state contains clients who sent pings on _at least 14_ of the previous 27 days. As of February 2020 this user state contained approximately 2/3 of DAU and its users had a 1-week retention of around 95%.
+This user state contains clients who were active (see the note above) on _at least 14_ of the previous 27 days. As of February 2020 this user state contained approximately 2/3 of DAU and its users had a 1-week retention of around 95%.
 
 ### New or Resurrected v3
 
@@ -55,13 +55,13 @@ This user state contains clients in _Regular users v3_ who do not fit in _Weekda
 
 `clients_last_seen.is_core_active_v1`
 
-This user state contains clients that browsed at least 1 URI in at least 21 of the previous 28 days (including the current date). URI counts are derived from the column `scalar_parent_browser_engagement_total_uri_count_sum` in [`clients_daily`](../datasets/batch_view/clients_daily/reference.md) and [`clients_last_seen`](../datasets/bigquery/clients_last_seen/reference.md). Note that `is_core_active_v1` can be `true` on days where clients did not send a ping or browse at least 1 URI, so long as the aforesaid condition still holds.
+This user state contains clients that were active (see the note above) on at least 21 of the previous 28 days (including the current date). URI counts are derived from the column `scalar_parent_browser_engagement_total_uri_count_sum` in [`clients_daily`](../datasets/batch_view/clients_daily/reference.md) and [`clients_last_seen`](../datasets/bigquery/clients_last_seen/reference.md). Note that `is_core_active_v1` can be `true` on days where clients did not send a ping or browse at least 1 URI, so long as the aforesaid condition still holds.
 
 ### Activity Segments (informal)
 
 `clients_last_seen.activity_segments_v1`
 
-This column classifies each client-day based into one of four informal segments, defined below:
+This column classifies each client-day based into one of four informal segments, defined below (in the current view, "browsed at least 1 URI" days are counted using `days_active_bits`; see the note above):
 
 - `infrequent_user`: client that browsed at least 1 URI in at least 1 and up to 6 days in the past 28 days.
 
